@@ -1,0 +1,32 @@
+{ pkgs, ... }: {
+  # install common packages
+  environment.systemPackages = with pkgs; [
+    vim
+    git
+    wget
+    curl
+    bat
+    eza
+    fish
+    tailscale
+    fzf
+    jq
+    ripgrep
+    fd
+    htop
+    starship
+    pulsemixer
+    pamixer
+    playerctl
+    udisks
+    brightnessctl
+    yt-dlp
+    xdg-user-dirs
+    fastfetch
+    libnotify
+    unzip
+    zip
+    unrar
+    p7zip
+  ];
+}
