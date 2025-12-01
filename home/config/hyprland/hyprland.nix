@@ -1,6 +1,9 @@
 { config, pkgs, ... }:
 
 {
+  imports = [
+    ./bind.nix
+  ];
   home.packages = with pkgs; [
     hyprland
     hyprpaper
@@ -10,6 +13,9 @@
     hyprland-qtutils
     swayosd
     mako
+    wofi
+    dunst
+    swww
     polkit_gnome
     wl-clipboard
     cliphist
