@@ -102,45 +102,10 @@ in
         "power-profiles-daemon &"
         "hyprctl setcursor ${theme.cursor.name} ${toString theme.cursor.size}"
         "swww-init" 
+        "swww-daemon &"
       ];
 
-      # --- BINDS (Atajos) ---
-      bind = [
-        # Sistema
-        "$mainMod, RETURN, exec, ${profile.terminal}"
-        "$mainMod, D, exec, pkill wofi || wofi --show drun"
-        "$mainMod SHIFT, Q, killactive,"
-        
-        # Movimiento (Vim style)
-        "$mainMod, H, movefocus, l"
-        "$mainMod, L, movefocus, r"
-        "$mainMod, K, movefocus, u"
-        "$mainMod, J, movefocus, d"
-
-        # Workspaces
-        "$mainMod, 1, workspace, 1"
-        "$mainMod, 2, workspace, 2"
-        "$mainMod, 3, workspace, 3"
-        "$mainMod, 4, workspace, 4"
-        "$mainMod, 5, workspace, 5"
-
-        # Mover a Workspaces
-        "$mainMod SHIFT, 1, movetoworkspace, 1"
-        "$mainMod SHIFT, 2, movetoworkspace, 2"
-        "$mainMod SHIFT, 3, movetoworkspace, 3"
-        "$mainMod SHIFT, 4, movetoworkspace, 4"
-        "$mainMod SHIFT, 5, movetoworkspace, 5"
-
-        # Otros
-        "$mainMod, Tab, cyclenext"
-      ];
-
-      # --- WINDOW RULES ---
-      windowrulev2 = [
-        "float, class:^(pavucontrol|blueman-manager)$"
-        "float, title:^(Selector de color)$"
-        "idleinhibit focus, class:^(mpv|.*youtube.*)$"
-      ];
+ 
     };
   };
 }

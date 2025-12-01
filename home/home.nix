@@ -6,7 +6,9 @@ let
 in {
   imports = [
     ./config
+    ./config/hyprland
   ];
+  
 
   # Install applications
   home.packages = with pkgs; [
@@ -38,4 +40,12 @@ in {
   home.homeDirectory = "/home/${profile.user}";
   home.stateVersion = "${profile.nixos-version}";
   programs.home-manager.enable = true;
+  home.file.".config/scripts" = {
+    source = ./config/scripts;  # Ruta relativa desde home.nix
+    recursive = true;           # Copia todo el contenido
+    executable = true;          # ¡IMPORTANTE! Les da permiso de ejecución (chmod +x)
+  };
+  home.sessionPath = [
+    "$HOME/.config/scripts"
+  ];
 }

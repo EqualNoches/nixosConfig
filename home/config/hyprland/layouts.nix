@@ -9,7 +9,7 @@
       kb_variant = "intl";       # Usa "intl" si quieres escribir ñ con AltGr + n
       kb_model = "";
       kb_options = "";
-      kb_rules = "grp:shift_caps_toggle";
+      kb_rules = "";
 
       follow_mouse = 1;
       sensitivity = 0;
