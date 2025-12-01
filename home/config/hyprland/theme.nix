@@ -97,8 +97,8 @@ in
       exec-once = [
         "waybar &"
         "dunst &"
-        "nm-applet --indicator &"
-        "blueman-applet &"
+        #"nm-applet --indicator &"
+        #"blueman-applet &"
         "power-profiles-daemon &"
         "hyprctl setcursor ${theme.cursor.name} ${toString theme.cursor.size}"
         "swww-init" 

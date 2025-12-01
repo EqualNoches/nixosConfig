@@ -8,6 +8,18 @@ let
   altMod = "ALT";
   conMod = "CONTROL";
 
+  # run launchers
+  run = "pkill fuzzel || fuzzel";
+  rs_wall = "pkill fuzzel || rs_wall";
+  rs_wifi = "pkill fuzzel || rs_wifi";
+  rs_emoji = "pkill fuzzel || rs_emoji";
+  rs_scrot = "pkill fuzzel || rs_scrot";
+  rs_power = "pkill fuzzel || rs_power";
+  rs_mount = "pkill fuzzel || rs_mount";
+  rs_clip = "pkill fuzzel || rs_clip";
+  rs_blue = "pkill fuzzel || rs_blue";
+
+
 in {
     wayland.windowManager.hyprland.settings = {
     bind = [
@@ -104,4 +116,47 @@ in {
       ", XF86MonBrightnessDown, exec, swayosd-client --brightness -5"
     ];
   };
+
+  wayland.windowManager.hyprland.extraConfig = ''
+
+      # resize submap
+    bind = ${supMod}, r, submap, resize
+    submap = resize
+    binde = , right, resizeactive, 30 0
+    binde = , left, resizeactive, -30 0
+    binde = , up, resizeactive, 0 -30
+    binde = , down, resizeactive, 0 30
+    binde = , l, resizeactive, 30 0
+    binde = , h, resizeactive, -30 0
+    binde = , k, resizeactive, 0 -30
+    binde = , j, resizeactive, 0 30
+    bind = , escape, submap, reset
+    bind = , RETURN, submap, reset
+    submap = reset
+    
+    # run launcher submap
+      bind = ${supMod}, p, submap, launcher
+      submap = launcher
+      binde = , d, exec, fuzzel
+      binde = , d, submap, reset
+      binde = , w, exec, ${rs_wall}
+      binde = , w, submap, reset
+      binde = , e, exec, ${rs_emoji}
+      binde = , e, submap, reset
+      binde = , s, exec, ${rs_scrot}
+      binde = , s, submap, reset
+      binde = , q, exec, ${rs_power}
+      binde = , q, submap, reset
+      binde = , m, exec, ${rs_mount}
+      binde = , m, submap, reset
+      binde = , c, exec, ${rs_clip}
+      binde = , c, submap, reset
+      binde = , b, exec, ${rs_blue}
+      binde = , b, submap, reset
+      binde = , i, exec, ${rs_wifi}
+      binde = , i, submap, reset
+      bind = , escape, submap, reset
+      bind = , RETURN, submap, reset
+      submap = reset
+  '';
 }

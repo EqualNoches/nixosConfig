@@ -8,7 +8,7 @@ in {
     package = pkgs.btop;
 
     settings = {
-      color_theme = "catppuccin_mocha";
+      color_theme = "darcula";
       truecolor   = true;
       vim_keys    = true;
       graph_symbol = "braille";

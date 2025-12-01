@@ -27,12 +27,15 @@ fileSystems."/boot" = {
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
   networking.hostName = "equalnoches";
+  programs.adb.enable = true;
+
 
   users.users = {
     ${profile.user} = {
       isNormalUser = true;
-      extraGroups = [ "wheel" "networks" ];
+      extraGroups = [ "wheel" "networks" "video" "audio" "kvm" "adbusers"];
       initialHashedPassword = "";
+
     };
   };
 
@@ -43,7 +46,6 @@ fileSystems."/boot" = {
 
   # Tailscale
   services.tailscale.enable = true;
-
 
 
   system.stateVersion = "${profile.nixos-version}";
