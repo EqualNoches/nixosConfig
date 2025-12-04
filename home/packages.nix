@@ -6,27 +6,51 @@ let
 in {
     # Install applications
   home.packages = with pkgs; [
+# --- Sistema y Archivos ---
     xfce.thunar
-    neovide
-    brave
-    imv
-    cmus
-    unstable.ferdium
-    signal-desktop
     bitwarden-desktop
-    libsForQt5.kdenlive
-    qpwgraph
-    vscode
-    flacon
-    freac
-    audacity
-    supersonic
-    onlyoffice-desktopeditors
     protonvpn-gui
-    obsidian
-    obs-studio
+    protonmail-bridge
+    qalculate-gtk
+
+    # --- Navegadores e Internet ---
+    brave
+    unstable.ferdium        # Mantenemos la versión inestable como pediste
+    unstable.signal-desktop # Mantenemos la versión inestable
+    nextcloud-client
+    qbittorrent
+
+    # --- Desarrollo ---
+    neovide
+    vscode
     dbeaver-bin
     insomnia
-    qalculate-gtk
+    arduino
+
+    # --- Oficina y Notas ---
+    libreoffice
+    onlyoffice-desktopeditors
+    obsidian
+
+    # --- Diseño y Edición (Gráficos) ---
+    gimp
+    inkscape
+    krita
+    imv  # Visor de imágenes
+
+    # --- Multimedia y Audio ---
+    kdePackages.kdenlive  # Usamos la versión moderna (Qt6) en vez de libsForQt5
+    obs-studio
+    audacity
+    qpwgraph
+    cmus
+    supersonic
+    fuzzel
+
+    # --- Herramientas de Medios (Conversión/Rippeo) ---
+    handbrake
+    flacon
+    freac
+    
   ];
 }

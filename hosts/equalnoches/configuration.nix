@@ -39,6 +39,18 @@ fileSystems."/boot" = {
     };
   };
 
+  virtualisation.podman = {
+    enable = true;
+    dockerCompat = true;  # Permite usar comandos de docker si quieres
+    defaultNetwork.settings.dns_enabled = true; # Vital para tener internet dentro
+  };
+  hardware.nvidia-container-toolkit.enable = true;
+
+  # 2. INSTALAR DISTROBOX
+  environment.systemPackages = with pkgs; [
+    distrobox
+  ];
+
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
 
   networking.networkmanager.enable = true;

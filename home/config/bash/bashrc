@@ -1,6 +1,9 @@
 ### EXPORT ###
 export TERM="xterm-256color"                      # getting proper colors
 export HISTCONTROL=ignoredups:erasedups           # no duplicate entries
+export PATH="$PATH:$HOME/flutter/bin"
+export CHROME_EXECUTABLE=/usr/bin/chromium
+export ANDROID_AVD_HOME=$HOME/.config/.android/avd
 
 ### "bat" as manpager
 export MANPAGER="sh -c 'sed -u -e \"s/\\x1B\[[0-9;]*m//g; s/.\\x08//g\" | bat -p -lman'"
@@ -203,3 +206,4 @@ alias \
 
 # starship prompt
 eval "$(starship init bash)"
+

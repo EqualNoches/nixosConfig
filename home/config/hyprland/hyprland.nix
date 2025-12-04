@@ -1,9 +1,6 @@
 { config, pkgs, ... }:
 
 {
-  imports = [
-    ./bind.nix
-  ];
   home.packages = with pkgs; [
     hyprland
     hyprpaper
@@ -43,7 +40,6 @@
     };
 
     settings = {
-      # --- NOTA: INPUT y GESTURES se movieron a layouts.nix ---
       
       cursor = {
         hide_on_touch = true;
