@@ -8,9 +8,29 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "xhci_pci" "thunderbolt" "nvme" "usb_storage" "sd_mod" "rtsx_pci_sdmmc" ];
-  boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-intel" ];
+    boot.initrd.availableKernelModules = [
+        "xhci_pci" "thunderbolt" "nvme" "usb_storage" "sd_mod" "rtsx_pci_sdmmc"
+      ];
+
+      boot.initrd.kernelModules = [ ];
+
+      # 2. MÓDULOS DEL KERNEL (CPU + Waydroid + Red)
+      # Aquí agregamos 'ip_tables' y amigos para arreglar el error
+      boot.kernelModules = [
+        "kvm-intel"       # Tu CPU
+        "vfio-pci"        # Opcional, pero bueno tenerlo
+
+        # --- NECESARIO PARA QUE WAYDROID TENGA INTERNET ---
+        "uinput"
+        "tun"
+        "veth"
+        "nf_nat"
+        "ip_tables"
+        "iptable_filter"
+        "iptable_nat"
+        "linuxPackages.lts"
+      ];
+
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =

@@ -26,6 +26,8 @@ in {
     dbeaver-bin
     insomnia
     arduino
+    android-studio
+    git
 
     # --- Oficina y Notas ---
     libreoffice

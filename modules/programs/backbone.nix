@@ -28,5 +28,13 @@
     zip
     unrar
     p7zip
+    xorg.libX11
+    xorg.libXext
+    xorg.libXrender
+    xorg.libXcomposite
+    xorg.libXtst
+    xorg.libXi
+    alsa-lib
+    libpulseaudio
   ];
 }

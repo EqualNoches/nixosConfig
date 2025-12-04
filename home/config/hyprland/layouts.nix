@@ -29,7 +29,8 @@
     # --- PANTALLA (MONITOR) ---
     # Aquí va la configuración de tu pantalla 1920x1200
     # Opción A: Resolución nativa con Zoom (Recomendado para nitidez)
-    monitor = "eDP-1, preferred, auto, 1.6"; 
+    monitor = "eDP-1, preferred, auto, 1";
+
 
     # Opción B: Resolución forzada (Descomenta si prefieres esta)
     # monitor = "eDP-1, 1920x1200@60, 0x0, 1";

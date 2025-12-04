@@ -50,6 +50,7 @@ fileSystems."/boot" = {
   environment.systemPackages = with pkgs; [
     distrobox
   ];
+  virtualisation.waydroid.enable = true;
 
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
 
@@ -61,4 +62,10 @@ fileSystems."/boot" = {
 
 
   system.stateVersion = "${profile.nixos-version}";
+  virtualisation.libvirtd.enable = true;
+
+  networking.firewall = {
+      enable = true;
+      trustedInterfaces = [ "waydroid0" ];
+    };
 }
